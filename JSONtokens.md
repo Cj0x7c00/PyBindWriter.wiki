@@ -189,3 +189,118 @@ the `class` token is a list of classes.<br>
 for each class, it needs:
 - `name` : the name of the class
 - `mfuncs` : a list of member functions (Same format as [funcs](#funcs))
+
+*function example*
+``` C++
+class Hello
+{
+public:
+    Hello();
+    ~Hello();
+    int add(int a, int b);
+}
+
+extern "C"
+{
+    // No return, No params
+    __declspec(dllexport) void* PyCreate_Hello()
+    {
+        return new Hello();
+    }
+
+    __declspec(dllexport) int Hello_add(void * self, int a, int b)
+    {
+        return reinterpret_cast<Hello*>(self)->add(int a, int b);
+    }
+
+    __declspec(dllexport) void PyDestroy_Hello(void * self)
+    {
+        delete reinterpret_cast<Hello*>(self)
+    }
+}
+```
+*Example*
+``` json
+{
+    "class": [
+        {
+            "name": "Hello",
+            "mfuncs": [
+                {
+                    "name": "PyCreate_Hello",
+                    "params": [" "]
+                    "return": "c_void_p",
+                },
+                {
+                    "name": "Hello_add",
+                    "params": ["SELF", "c_int", "c_int"]
+                    "return": "int",
+                },
+                {
+                    "name": "PyDestroy_Hello",
+                    "params": ["SELF"],
+                    "return": " ",
+                }
+            ]
+        }
+    ]
+}
+```
+
+*output*
+``` Python
+class Hello:
+    def __init__(self):
+        self.cInstance = Lib.PyCreate_Hello()
+    
+    def add(self, c_intA, c_intB):
+        return Lib.Hello_add(self.cInstance, c_intA, c_intB)
+    
+    def __del__(self):
+        Lib.PyDestroy_Hello(self.cInstance)
+```
+
+## Macros
+Macros can be put into the `params` list
+|Macro|Doc|Example|
+|---|---|---|
+|`SELF`|The instance of the class itself. |[Click Here](#self-macro)|
+
+#### SELF macro
+The `SELF` macro is used to pass the instance of the class itself to the C function.
+
+*function example*
+``` C++
+extern "C" {
+    // this function needs the class instance. henc "self"
+    __declspec(dllexport) int Hello_add(void* self, int a, int b);
+}
+```
+*Example*
+``` json
+"class" : [
+    {
+        "name": "Hello",
+        "mfuncs": [
+            {
+                "name": "Hello_add",
+                "params": ["SELF", "c_int", "c_int"],
+                "return": "c_int"
+            }
+        ]
+    }
+]
+```
+*output*
+``` Python
+class Hello:
+    def __init__(self):
+        # SELF is a refering to this instance
+        self.cInstance = Lib.PyCreate_Hello()
+    
+    def add(self, c_intA, c_intB):
+        # SELF is passed as the first argument
+        return Lib.Hello_add(self.cInstance, c_intA, c_intB)
+
+    def __del__() ...
+```
