@@ -262,7 +262,7 @@ class Hello:
 
 ## Macros
 Macros can be put into the `params` list
-|Macro|Doc|Example|
+|Macro|Usage|Example|
 |---|---|---|
 |`SELF`|The instance of the class itself. |[Click Here](#self-macro)|
 
@@ -276,7 +276,8 @@ extern "C" {
     __declspec(dllexport) int Hello_add(void* self, int a, int b);
 }
 ```
-*Example*
+*Example*<br>
+`SELF` macro implimentation 
 ``` json
 "class" : [
     {
@@ -295,7 +296,7 @@ extern "C" {
 ``` Python
 class Hello:
     def __init__(self):
-        # SELF is a refering to this instance
+        # SELF is the cInstance of every class
         self.cInstance = Lib.PyCreate_Hello()
     
     def add(self, c_intA, c_intB):
