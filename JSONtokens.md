@@ -184,6 +184,52 @@ extern "C"
 }
 ```
 
+## Macros
+Macros can be put into the `params` list
+|Macro|Usage|Example|
+|---|---|---|
+|`SELF`|The instance of the class itself. |[Click Here](#self-macro)|
+
+#### SELF macro
+The `SELF` macro is used to pass the instance of the class itself to the C function.
+
+*function example*
+``` C++
+extern "C" {
+    // this function needs the class instance. henc "self"
+    __declspec(dllexport) int Hello_add(void* self, int a, int b);
+}
+```
+*Example*<br>
+`SELF` macro implimentation 
+``` json
+"class" : [
+    {
+        "name": "Hello",
+        "mfuncs": [
+            {
+                "name": "Hello_add",
+                "params": ["SELF", "c_int", "c_int"],
+                "return": "c_int"
+            }
+        ]
+    }
+]
+```
+*output*
+``` Python
+class Hello:
+    def __init__(self):
+        # SELF is the cInstance of every class
+        self.cInstance = Lib.PyCreate_Hello()
+    
+    def add(self, c_intA, c_intB):
+        # SELF is passed as the first argument
+        return Lib.Hello_add(self.cInstance, c_intA, c_intB)
+
+    def __del__() ...
+```
+
 ## class
 the `class` token is a list of classes.<br>
 for each class, it needs:
@@ -260,48 +306,3 @@ class Hello:
         Lib.PyDestroy_Hello(self.cInstance)
 ```
 
-## Macros
-Macros can be put into the `params` list
-|Macro|Usage|Example|
-|---|---|---|
-|`SELF`|The instance of the class itself. |[Click Here](#self-macro)|
-
-#### SELF macro
-The `SELF` macro is used to pass the instance of the class itself to the C function.
-
-*function example*
-``` C++
-extern "C" {
-    // this function needs the class instance. henc "self"
-    __declspec(dllexport) int Hello_add(void* self, int a, int b);
-}
-```
-*Example*<br>
-`SELF` macro implimentation 
-``` json
-"class" : [
-    {
-        "name": "Hello",
-        "mfuncs": [
-            {
-                "name": "Hello_add",
-                "params": ["SELF", "c_int", "c_int"],
-                "return": "c_int"
-            }
-        ]
-    }
-]
-```
-*output*
-``` Python
-class Hello:
-    def __init__(self):
-        # SELF is the cInstance of every class
-        self.cInstance = Lib.PyCreate_Hello()
-    
-    def add(self, c_intA, c_intB):
-        # SELF is passed as the first argument
-        return Lib.Hello_add(self.cInstance, c_intA, c_intB)
-
-    def __del__() ...
-```
