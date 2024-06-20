@@ -6,7 +6,8 @@
 |[2. C/C++ Side of things](#c-side)|
 |[3. Compile](#compiling)          |
 |[4. Binding](#binding)            |
-|[5. Final Step](#final-step)|
+|[Optional Flags](#flags)          |
+|[5. Final Step](#final-step)      |
 
 
 
@@ -198,6 +199,13 @@ Compile your C/C++ program into a .DLL/.SO.
   ]
 ```
 
+## Flags
+|Flag|Usage|
+|---|---|
+|`-v`| verbose   |
+|`-o`| output dir|
+|`-h`| help      |
+
 ## Final Step
 - Run the script using python.
   - pass in the path to your .json file
@@ -209,4 +217,3 @@ python3 BindWriter.py "path/to/json/file.json" <flags>
 ```
 
 The .py file will contain the necessary boilerplate code for your python wrapper. And youll be ready to use your library in python
-
