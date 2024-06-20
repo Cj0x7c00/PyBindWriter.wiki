@@ -8,6 +8,7 @@ the JSON tokens are how this library gets the requred information needed to gene
 | projName    | [click here](#projname)    |
 | description | [click here](#description) |
 | funcs       | [click here](#funcs)       |
+| macros      | [click here](#macros)      |
 | class       | [click here](#class)       |
 
 ## dllDir
