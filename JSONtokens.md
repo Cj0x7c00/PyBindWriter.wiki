@@ -7,6 +7,7 @@ the JSON tokens are how this library gets the requred information needed to gene
 | dllDir      | [click here](#dlldir)      |
 | projName    | [click here](#projname)    |
 | description | [click here](#description) |
+| doc         | [click here](#doc)       |
 | funcs       | [click here](#funcs)       |
 | macros      | [click here](#macros)      |
 | class       | [click here](#class)       |
@@ -59,6 +60,30 @@ the ` description ` token creates a doc string inside of your .py file for other
 ``` Python
 """ This is a wrapper for my shared library """
 ```
+
+## doc
+the ` doc ` token creates a doc string for each function inside of your .py file
+
+*Example*
+``` json
+{
+    funcs:[
+        {
+            "name": "fn",
+            "params": [" "],
+            "return": " ",
+            "doc": "This is a fn for my shared library"
+        }
+    ]
+}
+```
+*output*
+``` Python
+def fn():
+    """ This is a fn for my shared library """
+    Lib.fn()
+```
+
 
 ## funcs
 the ` funcs ` token is a list of functions you want to wrap.
